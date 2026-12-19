@@ -1,8 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://csppfia2avlxp"]
+[gd_scene format=3 uid="uid://csppfia2avlxp"]
 
-[ext_resource type="Script" path="res://addons/mpf-gmc/editor/gmc_panel.gd" id="1_7ovm7"]
+[ext_resource type="Script" uid="uid://dqdrdcuab6r3i" path="res://addons/mpf-gmc/editor/gmc_panel.gd" id="1_7ovm7"]
 
-[node name="GMC" type="Control"]
+<<<<<<< Updated upstream
+[node name="GMC" type="Control" unique_id=919490527]
+=======
+[node name="GMC" type="Control" unique_id=984006843]
+>>>>>>> Stashed changes
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,41 +15,73 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7ovm7")
 
-[node name="main" type="VBoxContainer" parent="."]
+<<<<<<< Updated upstream
+[node name="main" type="VBoxContainer" parent="." unique_id=1247950491]
+=======
+[node name="main" type="VBoxContainer" parent="." unique_id=631535565]
+>>>>>>> Stashed changes
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 58.0
 grow_horizontal = 2
 
-[node name="flags_top" type="GridContainer" parent="main"]
+<<<<<<< Updated upstream
+[node name="flags_top" type="GridContainer" parent="main" unique_id=296835011]
 layout_mode = 2
 columns = 2
 
-[node name="fullscreen-label" type="Label" parent="main/flags_top"]
+[node name="fullscreen-label" type="Label" parent="main/flags_top" unique_id=2106920665]
+=======
+[node name="flags_top" type="GridContainer" parent="main" unique_id=1081393519]
+layout_mode = 2
+columns = 2
+
+[node name="fullscreen-label" type="Label" parent="main/flags_top" unique_id=1092782707]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Fullscreen Mode"
 
-[node name="fullscreen" type="CheckButton" parent="main/flags_top"]
+<<<<<<< Updated upstream
+[node name="fullscreen" type="CheckButton" parent="main/flags_top" unique_id=549451256]
+layout_mode = 2
+button_pressed = true
+
+[node name="HSeparator" type="HSeparator" parent="main" unique_id=1067600521]
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="main"]
-layout_mode = 2
-
-[node name="global_logger" type="HBoxContainer" parent="main"]
+[node name="global_logger" type="HBoxContainer" parent="main" unique_id=1438631332]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/global_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/global_logger" unique_id=1249052176]
+=======
+[node name="fullscreen" type="CheckButton" parent="main/flags_top" unique_id=1220518330]
+layout_mode = 2
+button_pressed = true
+
+[node name="HSeparator" type="HSeparator" parent="main" unique_id=702651262]
+layout_mode = 2
+
+[node name="global_logger" type="HBoxContainer" parent="main" unique_id=984660726]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogLevelLabel" type="Label" parent="main/global_logger" unique_id=1231732280]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Global Logging Level"
 
-[node name="logging_global" type="OptionButton" parent="main/global_logger"]
+<<<<<<< Updated upstream
+[node name="logging_global" type="OptionButton" parent="main/global_logger" unique_id=282549496]
+=======
+[node name="logging_global" type="OptionButton" parent="main/global_logger" unique_id=1693318067]
+>>>>>>> Stashed changes
 layout_mode = 2
 alignment = 2
-selected = 2
+selected = 0
 item_count = 5
 popup/item_0/text = "Verbose"
 popup/item_0/id = 1
@@ -58,40 +94,71 @@ popup/item_3/id = 30
 popup/item_4/text = "Error"
 popup/item_4/id = 40
 
-[node name="show_all_toggle" type="CheckButton" parent="main"]
+<<<<<<< Updated upstream
+[node name="show_all_toggle" type="CheckButton" parent="main" unique_id=1282398159]
+=======
+[node name="show_all_toggle" type="CheckButton" parent="main" unique_id=2042626098]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Show All Loggers"
 
-[node name="loggers" type="VBoxContainer" parent="main"]
+<<<<<<< Updated upstream
+[node name="loggers" type="VBoxContainer" parent="main" unique_id=116284572]
 visible = false
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="main/loggers"]
+[node name="HSeparator" type="HSeparator" parent="main/loggers" unique_id=857131814]
 layout_mode = 2
 
-[node name="loggers_margin" type="MarginContainer" parent="main/loggers"]
+[node name="loggers_margin" type="MarginContainer" parent="main/loggers" unique_id=804001905]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 
-[node name="loggers_list" type="VBoxContainer" parent="main/loggers/loggers_margin"]
+[node name="loggers_list" type="VBoxContainer" parent="main/loggers/loggers_margin" unique_id=295443899]
 layout_mode = 2
 
-[node name="server_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+[node name="server_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=733426582]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/server_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/server_logger" unique_id=452763968]
+=======
+[node name="loggers" type="VBoxContainer" parent="main" unique_id=1791573774]
+visible = false
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="main/loggers" unique_id=1288615924]
+layout_mode = 2
+
+[node name="loggers_margin" type="MarginContainer" parent="main/loggers" unique_id=2001422642]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+
+[node name="loggers_list" type="VBoxContainer" parent="main/loggers/loggers_margin" unique_id=1287213999]
+layout_mode = 2
+
+[node name="server_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=272318985]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/server_logger" unique_id=584912201]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "BCP Server"
 
-[node name="logging_server" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/server_logger"]
+<<<<<<< Updated upstream
+[node name="logging_server" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/server_logger" unique_id=669953671]
+=======
+[node name="logging_server" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/server_logger" unique_id=844244959]
+>>>>>>> Stashed changes
 layout_mode = 2
 alignment = 2
-selected = 0
+selected = 1
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -103,21 +170,34 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="game_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+<<<<<<< Updated upstream
+[node name="game_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1903790508]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/game_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/game_logger" unique_id=242974010]
+=======
+[node name="game_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1938973361]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/game_logger" unique_id=1876241663]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Game Data"
 
-[node name="logging_game" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/game_logger"]
+<<<<<<< Updated upstream
+[node name="logging_game" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/game_logger" unique_id=984612375]
+=======
+[node name="logging_game" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/game_logger" unique_id=1702531127]
+>>>>>>> Stashed changes
 layout_mode = 2
 alignment = 2
-selected = 0
+selected = 1
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -129,21 +209,34 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="media_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+<<<<<<< Updated upstream
+[node name="media_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1196097982]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/media_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/media_logger" unique_id=1680388199]
+=======
+[node name="media_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1698898536]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/media_logger" unique_id=1855660489]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Media Loader"
 
-[node name="logging_media" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/media_logger"]
+<<<<<<< Updated upstream
+[node name="logging_media" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/media_logger" unique_id=612533691]
+=======
+[node name="logging_media" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/media_logger" unique_id=1194948810]
+>>>>>>> Stashed changes
 layout_mode = 2
 alignment = 2
-selected = 0
+selected = 1
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -155,21 +248,34 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="process_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+<<<<<<< Updated upstream
+[node name="process_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1546584363]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/process_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/process_logger" unique_id=1484368866]
+=======
+[node name="process_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=23236698]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/process_logger" unique_id=2055079352]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Processes"
 
-[node name="logging_process" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/process_logger"]
+<<<<<<< Updated upstream
+[node name="logging_process" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/process_logger" unique_id=1649833781]
+=======
+[node name="logging_process" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/process_logger" unique_id=2035916120]
+>>>>>>> Stashed changes
 layout_mode = 2
 alignment = 2
-selected = 0
+selected = 1
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -181,21 +287,34 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="sound_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+<<<<<<< Updated upstream
+[node name="sound_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1709668589]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/sound_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/sound_logger" unique_id=1987725530]
+=======
+[node name="sound_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=555487654]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/sound_logger" unique_id=734171975]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Sound Player"
 
-[node name="logging_sound_player" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/sound_logger"]
+<<<<<<< Updated upstream
+[node name="logging_sound_player" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/sound_logger" unique_id=1325925702]
+=======
+[node name="logging_sound_player" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/sound_logger" unique_id=45112390]
+>>>>>>> Stashed changes
 layout_mode = 2
 alignment = 2
-selected = 0
+selected = 1
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -207,27 +326,51 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="HSeparator2" type="HSeparator" parent="main/loggers"]
+<<<<<<< Updated upstream
+[node name="HSeparator2" type="HSeparator" parent="main/loggers" unique_id=29849544]
 layout_mode = 2
 
-[node name="flags_bottom" type="GridContainer" parent="main"]
+[node name="flags_bottom" type="GridContainer" parent="main" unique_id=299205726]
 layout_mode = 2
 columns = 2
 
-[node name="escape-label" type="Label" parent="main/flags_bottom"]
+[node name="escape-label" type="Label" parent="main/flags_bottom" unique_id=1928612133]
+=======
+[node name="HSeparator2" type="HSeparator" parent="main/loggers" unique_id=1185950727]
+layout_mode = 2
+
+[node name="flags_bottom" type="GridContainer" parent="main" unique_id=737549540]
+layout_mode = 2
+columns = 2
+
+[node name="escape-label" type="Label" parent="main/flags_bottom" unique_id=328361846]
+>>>>>>> Stashed changes
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Exit Game on ESC"
 
-[node name="exit_on_esc" type="CheckButton" parent="main/flags_bottom"]
+<<<<<<< Updated upstream
+[node name="exit_on_esc" type="CheckButton" parent="main/flags_bottom" unique_id=25550821]
 layout_mode = 2
+button_pressed = true
 
-[node name="fullscreen-label" type="Label" parent="main/flags_bottom"]
+[node name="fullscreen-label" type="Label" parent="main/flags_bottom" unique_id=609095963]
+=======
+[node name="exit_on_esc" type="CheckButton" parent="main/flags_bottom" unique_id=1170549480]
+layout_mode = 2
+button_pressed = true
+
+[node name="fullscreen-label" type="Label" parent="main/flags_bottom" unique_id=864539262]
+>>>>>>> Stashed changes
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Fullscreen Mode"
 
-[node name="fullscreen" type="CheckButton" parent="main/flags_bottom"]
+<<<<<<< Updated upstream
+[node name="fullscreen" type="CheckButton" parent="main/flags_bottom" unique_id=2058149309]
+=======
+[node name="fullscreen" type="CheckButton" parent="main/flags_bottom" unique_id=964973338]
+>>>>>>> Stashed changes
 visible = false
 layout_mode = 2
