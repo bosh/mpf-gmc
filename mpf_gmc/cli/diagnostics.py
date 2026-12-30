@@ -5,7 +5,6 @@ from dataclasses import dataclass
 import importlib.metadata
 import json
 import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -13,6 +12,7 @@ from pathlib import Path
 from .core import (
     find_gmc_project_root,
     find_mpf_root,
+    get_godot_executable,
     initialize_gmc,
     normalize_path,
 )
@@ -211,16 +211,18 @@ class DiagnosticsReport:
         return ("Godot Plugin & Autoload", "Incomplete", f"(missing {', '.join(missing)} in project.godot)")
 
     def _inspect_godot_binary(self) -> tuple[str, str, str]:
-        godot_bin = shutil.which("godot")
+        godot_bin, source = get_godot_executable(self.base_dir)
         if not godot_bin:
-            return ("Godot Binary", "Not found", "(not configured or in system PATH)")
+            return ("Godot Binary", "Not found", f"({source})")
+        if not Path(godot_bin).is_file():
+            return ("Godot Binary", godot_bin, f"(missing file; {source})")
         try:
             version_str = subprocess.check_output(
                 [godot_bin, "--version"], stderr=subprocess.STDOUT, text=True, timeout=5
             ).strip()
-            return ("Godot Binary", godot_bin, f"(v{version_str})")
+            return ("Godot Binary", godot_bin, f"(v{version_str}, {source})")
         except (OSError, subprocess.SubprocessError):
-            return ("Godot Binary", godot_bin, "(Execution failed/unresponsive)")
+            return ("Godot Binary", godot_bin, f"(execution failed; {source})")
 
 
 def execute(command, _args, source_addon_path):

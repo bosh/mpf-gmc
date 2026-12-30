@@ -7,6 +7,84 @@ from pathlib import Path
 
 IGNORE_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".godot", "addons"}
 
+DOTFILE_NAME = ".mpf-gmc"
+
+
+def get_local_dotfile_path(start_dir=None) -> Path:
+    """Returns the local .mpf-gmc path at the MPF root, GMC root, or start_dir."""
+    base = normalize_path(start_dir or os.getcwd())
+    root = find_mpf_root(base) or find_gmc_project_root(base, allow_project_godot_fallback=True) or base
+    return root / DOTFILE_NAME
+
+
+def get_global_dotfile_path() -> Path:
+    """Returns the user-level ~/.mpf-gmc path."""
+    return Path.home() / DOTFILE_NAME
+
+
+def read_dotfile(path: Path) -> dict[str, str]:
+    """Parses KEY=VALUE entries from a .mpf-gmc file."""
+    if not path.is_file():
+        return {}
+    entries: dict[str, str] = {}
+    try:
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            key, val = stripped.split("=", 1)
+            entries[key.strip()] = val.strip().strip('"').strip("'")
+    except OSError:
+        return {}
+    return entries
+
+
+def write_dotfile(path: Path, entries: dict[str, str]):
+    """Writes KEY=VALUE entries to a .mpf-gmc file, removing it if empty."""
+    if not entries:
+        if path.exists():
+            path.unlink()
+        return
+    lines = ["# MPF-GMC CLI configuration"]
+    for key, val in sorted(entries.items()):
+        lines.append(f"{key}={val}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def load_gmc_config(start_dir=None) -> tuple[dict[str, str], list[Path]]:
+    """Loads merged config (global ~/.mpf-gmc overridden by local .mpf-gmc) and active file paths."""
+    merged: dict[str, str] = {}
+    sources: list[Path] = []
+
+    global_path = get_global_dotfile_path()
+    if global_path.is_file():
+        merged.update(read_dotfile(global_path))
+        sources.append(global_path)
+
+    local_path = get_local_dotfile_path(start_dir)
+    if local_path != global_path and local_path.is_file():
+        merged.update(read_dotfile(local_path))
+        sources.append(local_path)
+
+    return merged, sources
+
+
+def get_godot_executable(start_dir=None) -> tuple[str | None, str]:
+    """Resolves the Godot binary from .mpf-gmc config first, then system PATH.
+
+    Returns (resolved_path_or_none, source_label).
+    """
+    cfg, _ = load_gmc_config(start_dir)
+    configured = cfg.get("GODOT_PATH")
+    if configured:
+        return resolve_godot_executable(configured), "configured via .mpf-gmc"
+
+    which_godot = shutil.which("godot")
+    if which_godot:
+        return resolve_godot_executable(which_godot), "system PATH"
+
+    return None, "not configured or in system PATH"
+
 
 def normalize_path(p) -> Path:
     """Resolves symlinks and strips Windows extended-length \\\\?\\ prefixes."""
@@ -112,6 +190,7 @@ def initialize_gmc(source_addon_path, target_project_path, force_copy=False, for
         else:
             print("Tip: Check directory permissions or pass '--copy' to copy files instead.", file=sys.stderr)
         sys.exit(1)
+
 
 def resolve_godot_executable(raw_path: str) -> str:
     """Resolves a user-supplied Godot binary path, including PATH names and macOS .app bundles."""

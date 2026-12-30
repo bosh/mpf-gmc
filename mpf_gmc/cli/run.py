@@ -3,12 +3,11 @@
 import argparse
 import os
 import shlex
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from .core import find_gmc_project_root, resolve_godot_executable
+from .core import find_gmc_project_root, get_godot_executable
 
 
 def register(subparsers):
@@ -36,12 +35,10 @@ def execute(command, args, _source_addon_path):
         print("Error: Could not locate 'gmc.cfg' or 'project.godot' in current or child directories.", file=sys.stderr)
         sys.exit(1)
 
-    godot_bin = shutil.which("godot")
-    if godot_bin:
-        godot_bin = resolve_godot_executable(godot_bin)
-
+    godot_bin, _ = get_godot_executable(base_dir)
     if not godot_bin or not Path(godot_bin).is_file():
         print("Error: Godot executable path could not be resolved or does not exist.", file=sys.stderr)
+        print("Set it via 'mpf-gmc config --godot /path/to/godot' or add 'godot' to your PATH.", file=sys.stderr)
         sys.exit(1)
 
     cmd = [godot_bin, "--path", str(gmc_root)]

@@ -7,6 +7,7 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
+from . import config as config_cmd
 from . import diagnostics as diagnostics_cmd
 from . import init as init_cmd
 from . import run as run_cmd
@@ -84,10 +85,11 @@ class Command:
             version=f"%(prog)s {get_cli_version()}",
         )
         parser.set_defaults(func=diagnostics_cmd.execute, needs_addon=True)
-        subparsers = parser.add_subparsers(dest="command", metavar="{diagnostics,init,run}")
+        subparsers = parser.add_subparsers(dest="command", metavar="{diagnostics,init,run,config}")
         diagnostics_cmd.register(subparsers)
         init_cmd.register(subparsers)
         run_cmd.register(subparsers)
+        config_cmd.register(subparsers)
 
         parsed_args = parser.parse_args(raw_args)
 
